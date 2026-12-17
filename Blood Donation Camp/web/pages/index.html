@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home — Blood Donation Camp</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <span class="header-icon">🩸</span>
+      <h1>Blood Donation Camp Management</h1>
+
+    </div>
+  </header>
+
+  <nav>
+    <a href="/" class="active">🏠 Home</a>
+    <a href="/register">➕ Register Donor</a>
+    <a href="/donors">👥 Donors</a>
+    <a href="/donate">💉 Record Donation</a>
+    <a href="/camps">🏕️ Camps</a>
+  </nav>
+
+  <main>
+    {{MESSAGE}}
+
+    <div class="stats-grid">
+      <div class="stat-box">
+        <span class="stat-icon">👥</span>
+        <span class="stat-num">{{STATS_DONORS}}</span>
+        <span class="stat-label">Registered Donors</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-icon">✅</span>
+        <span class="stat-num">{{STATS_AVAILABLE}}</span>
+        <span class="stat-label">Available Now</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-icon">🏕️</span>
+        <span class="stat-num">{{STATS_CAMPS}}</span>
+        <span class="stat-label">Camps Added</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-icon">💉</span>
+        <span class="stat-num">{{STATS_DONATIONS}}</span>
+        <span class="stat-label">Donations Recorded</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="icon">⚡</span> What you can do here</div>
+      <ul class="feature-list">
+        <li>
+          <span class="fi">➕</span>
+          <div>
+            <a href="/register">Register a Donor</a>
+            <p>Add name, phone, blood group &amp; availability.</p>
+          </div>
+        </li>
+        <li>
+          <span class="fi">🔍</span>
+          <div>
+            <a href="/donors">Search Donors</a>
+            <p>Browse all donors or filter by blood group.</p>
+          </div>
+        </li>
+        <li>
+          <span class="fi">💉</span>
+          <div>
+            <a href="/donate">Record a Donation</a>
+            <p>Log a donation for a registered donor at a camp.</p>
+          </div>
+        </li>
+        <li>
+          <span class="fi">🏕️</span>
+          <div>
+            <a href="/camps">Manage Camps</a>
+            <p>Add donation camps and view all records.</p>
+          </div>
+        </li>
+      </ul>
+
+      <div class="notice">
+        ⚠️ <span>All records are stored in memory for this server run only. They reset when the server stops. All data shown is fake sample data — no real donor information is used.</span>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    Built with <span>Core Java</span> (com.sun.net.httpserver) — no Spring Boot, no database, no frameworks.
+  </footer>
+
+</body>
+</html>

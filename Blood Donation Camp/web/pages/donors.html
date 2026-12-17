@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Donors — Blood Donation Camp</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <span class="header-icon">🩸</span>
+      <h1>Blood Donation Camp Management</h1>
+
+    </div>
+  </header>
+
+  <nav>
+    <a href="/">🏠 Home</a>
+    <a href="/register">➕ Register Donor</a>
+    <a href="/donors" class="active">👥 Donors</a>
+    <a href="/donate">💉 Record Donation</a>
+    <a href="/camps">🏕️ Camps</a>
+  </nav>
+
+  <main>
+    {{MESSAGE}}
+
+    <div class="page-hero">
+      <h2>👥 Donor Records</h2>
+      <p>Browse all registered donors or search for available donors by blood group.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="icon">🔍</span> Search Available Donors by Blood Group</div>
+      <form method="get" action="/donors">
+        <div class="search-bar">
+          <div class="form-group">
+            <label for="group">Blood Group</label>
+            <select id="group" name="group">
+              <option value="">— show all donors —</option>
+              <option value="A+">A+</option>
+              <option value="A-">A-</option>
+              <option value="B+">B+</option>
+              <option value="B-">B-</option>
+              <option value="AB+">AB+</option>
+              <option value="AB-">AB-</option>
+              <option value="O+">O+</option>
+              <option value="O-">O-</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary btn-sm" style="margin-bottom:1px">🔍 Search</button>
+          <a href="/donors" class="btn btn-secondary btn-sm" style="margin-bottom:1px">✖ Clear</a>
+        </div>
+      </form>
+      <p class="hint" style="margin-top:10px">The search only shows donors whose status is <strong>Available</strong>.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="icon">📋</span> {{LIST_TITLE}}</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Phone</th>
+              <th>Blood Group</th>
+              <th>Status</th>
+              <th>Donations</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {{DONOR_ROWS}}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    Built with <span>Core Java</span> (com.sun.net.httpserver) — no Spring Boot, no database, no frameworks.
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Camps — Blood Donation Camp</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <span class="header-icon">🩸</span>
+      <h1>Blood Donation Camp Management</h1>
+
+    </div>
+  </header>
+
+  <nav>
+    <a href="/">🏠 Home</a>
+    <a href="/register">➕ Register Donor</a>
+    <a href="/donors">👥 Donors</a>
+    <a href="/donate">💉 Record Donation</a>
+    <a href="/camps" class="active">🏕️ Camps</a>
+  </nav>
+
+  <main>
+    {{MESSAGE}}
+
+    <div class="page-hero">
+      <h2>🏕️ Camps &amp; Donation Records</h2>
+      <p>Add new donation camps and view all camps and recorded donations.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="icon">➕</span> Add a Donation Camp</div>
+
+      <form method="post" action="/camps">
+        <div class="form-grid">
+
+          <div class="form-group">
+            <label for="name">Camp Name</label>
+            <input type="text" id="name" name="name"
+              placeholder="e.g. Winter Health Camp" required minlength="2">
+          </div>
+
+          <div class="form-group">
+            <label for="location">Location</label>
+            <input type="text" id="location" name="location"
+              placeholder="e.g. Community Hall, Block 4" required minlength="2">
+          </div>
+
+          <div class="form-group">
+            <label for="date">Date</label>
+            <input type="text" id="date" name="date"
+              placeholder="YYYY-MM-DD  e.g. 2026-12-30" required
+              pattern="\d{4}-\d{2}-\d{2}">
+            <span class="hint">Format: YYYY-MM-DD</span>
+          </div>
+
+          <div>
+            <button type="submit" class="btn btn-primary">🏕️ Add Camp</button>
+          </div>
+
+        </div>
+      </form>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="icon">📋</span> All Camps</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>#</th><th>Camp Name</th><th>Location</th><th>Date</th></tr>
+          </thead>
+          <tbody>
+            {{CAMP_ROWS}}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="icon">💉</span> Donation Records</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>#</th><th>Donor</th><th>Blood Group</th><th>Camp</th><th>Date</th></tr>
+          </thead>
+          <tbody>
+            {{DONATION_ROWS}}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+
+  <footer>
+    Built with <span>Core Java</span> (com.sun.net.httpserver) — no Spring Boot, no database, no frameworks.
+  </footer>
+
+</body>
+</html>

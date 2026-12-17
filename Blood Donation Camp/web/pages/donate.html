@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Record Donation — Blood Donation Camp</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <span class="header-icon">🩸</span>
+      <h1>Blood Donation Camp Management</h1>
+
+    </div>
+  </header>
+
+  <nav>
+    <a href="/">🏠 Home</a>
+    <a href="/register">➕ Register Donor</a>
+    <a href="/donors">👥 Donors</a>
+    <a href="/donate" class="active">💉 Record Donation</a>
+    <a href="/camps">🏕️ Camps</a>
+  </nav>
+
+  <main>
+    {{MESSAGE}}
+
+    <div class="page-hero">
+      <h2>💉 Record a Blood Donation</h2>
+      <p>Choose a registered donor and an existing camp to log the donation.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="icon">📝</span> Donation Details</div>
+
+      <form method="post" action="/donate">
+        <div class="form-grid">
+
+          <div class="form-group">
+            <label for="phone">Select Donor</label>
+            <select id="phone" name="phone" required>
+              <option value="">— choose a donor —</option>
+              {{DONOR_OPTIONS}}
+            </select>
+            <span class="hint">Only registered donors appear here. <a href="/register">Register one first</a> if needed.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="campid">Select Camp</label>
+            <select id="campid" name="campid" required>
+              <option value="">— choose a camp —</option>
+              {{CAMP_OPTIONS}}
+            </select>
+            <span class="hint">Only existing camps appear here. <a href="/camps">Add a camp first</a> if needed.</span>
+          </div>
+
+          <div>
+            <button type="submit" class="btn btn-primary">💉 Record Donation</button>
+          </div>
+
+        </div>
+      </form>
+
+      <div class="notice" style="margin-top:20px">
+        📅 <span>Today's date is saved automatically as the donation date.</span>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    Built with <span>Core Java</span> (com.sun.net.httpserver) — no Spring Boot, no database, no frameworks.
+  </footer>
+
+</body>
+</html>

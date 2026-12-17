@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register Donor — Blood Donation Camp</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <span class="header-icon">🩸</span>
+      <h1>Blood Donation Camp Management</h1>
+
+    </div>
+  </header>
+
+  <nav>
+    <a href="/">🏠 Home</a>
+    <a href="/register" class="active">➕ Register Donor</a>
+    <a href="/donors">👥 Donors</a>
+    <a href="/donate">💉 Record Donation</a>
+    <a href="/camps">🏕️ Camps</a>
+  </nav>
+
+  <main>
+    {{MESSAGE}}
+
+    <div class="page-hero">
+      <h2>➕ Register a New Donor</h2>
+      <p>Fill in the details below. All fields are required.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="icon">📋</span> Donor Details</div>
+
+      <form method="post" action="/register">
+        <div class="form-grid">
+
+          <div class="form-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name"
+              placeholder="e.g. Meera Rao" required minlength="2"
+              autocomplete="off">
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="text" id="phone" name="phone"
+              placeholder="7 to 15 digits, e.g. 9000000010" required
+              autocomplete="off">
+            <span class="hint">Digits only. Used as the unique donor ID.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="bloodgroup">Blood Group</label>
+            <select id="bloodgroup" name="bloodgroup" required>
+              <option value="">— choose blood group —</option>
+              <option value="A+">A+</option>
+              <option value="A-">A-</option>
+              <option value="B+">B+</option>
+              <option value="B-">B-</option>
+              <option value="AB+">AB+</option>
+              <option value="AB-">AB-</option>
+              <option value="O+">O+</option>
+              <option value="O-">O-</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="availability">Availability Status</label>
+            <select id="availability" name="availability" required>
+              <option value="AVAILABLE">✅ Available to donate</option>
+              <option value="UNAVAILABLE">❌ Not available right now</option>
+            </select>
+          </div>
+
+          <div>
+            <button type="submit" class="btn btn-primary">🩸 Register Donor</button>
+          </div>
+
+        </div>
+      </form>
+
+      <hr class="divider">
+      <p style="font-size:.88rem;color:var(--gray-600)">
+        After registering, go to <a href="/donors">👥 Donors</a> to see the new record,
+        or <a href="/donate">💉 Record a Donation</a> to log a donation.
+      </p>
+    </div>
+  </main>
+
+  <footer>
+    Built with <span>Core Java</span> (com.sun.net.httpserver) — no Spring Boot, no database, no frameworks.
+  </footer>
+
+</body>
+</html>

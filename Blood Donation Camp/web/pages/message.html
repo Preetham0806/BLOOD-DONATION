@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notice — Blood Donation Camp</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <span class="header-icon">🩸</span>
+      <h1>Blood Donation Camp Management</h1>
+
+    </div>
+  </header>
+
+  <nav>
+    <a href="/">🏠 Home</a>
+    <a href="/register">➕ Register Donor</a>
+    <a href="/donors">👥 Donors</a>
+    <a href="/donate">💉 Record Donation</a>
+    <a href="/camps">🏕️ Camps</a>
+  </nav>
+
+  <main>
+    {{MESSAGE}}
+    <div class="card" style="text-align:center;padding:40px">
+      <p style="font-size:1.1rem;color:var(--gray-600)">Use the navigation above to continue.</p>
+      <a href="/" class="btn btn-primary" style="margin-top:16px;display:inline-flex">🏠 Go to Home</a>
+    </div>
+  </main>
+
+  <footer>
+    Built with <span>Core Java</span> (com.sun.net.httpserver) — no Spring Boot, no database, no frameworks.
+  </footer>
+
+</body>
+</html>
